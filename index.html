@@ -1672,8 +1672,8 @@
         .map(normalizePhotoItem)
         .filter((item) => !EXCLUDED_PHOTOS.has(item.photoUrl));
 
-      const bonusPool = seededShuffle(normalized.filter((p) => p.hasBonus), 20261225);
-      const regularPool = seededShuffle(normalized.filter((p) => !p.hasBonus), 9021225);
+      const bonusPool = seededShuffle(normalized.filter((p) => p.hasBonus), 20254);
+      const regularPool = seededShuffle(normalized.filter((p) => !p.hasBonus), 9090);
 
       const days = [];
       const numBalancedDays = Math.min(bonusPool.length, Math.floor(regularPool.length / 2));
