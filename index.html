@@ -1511,9 +1511,6 @@
   <!-- Toast Message -->
   <div class="toast" id="toast">Copied to clipboard!</div>
 
-  <!-- External puzzles.js (falls back to puzzles_2.js if not renamed yet) -->
-  <script src="puzzles.js" onerror="var s=document.createElement('script');s.src='puzzles_2.js';s.onload=function(){if(typeof window.__kandiRebuild==='function')window.__kandiRebuild();};document.head.appendChild(s);"></script>
-
   <!-- Leaflet 1.9.4 JS (with automatic CDN fallback) -->
   <script>
     function loadLeafletFallback() {
@@ -1533,7 +1530,7 @@
     /* ==========================================================================
        📅 HELPER: LOCAL DATE STRINGS (YYYY-MM-DD)
        ========================================================================== */
-    const START_DATE = "2026-12-25"; // Change this later when you're ready to reset Day #1!
+    const START_DATE = "2026-12-25"; // Reset to Christmas Day #1 (Dec 25, 2026)
 
     function getRelativeDateKey(offsetDays) {
       const d = new Date();
@@ -1551,7 +1548,7 @@
     }
 
     /* ==========================================================================
-       💕 SAMPLE FALLBACK PUZZLES (Used only when puzzles.js isn't loaded)
+       💕 SAMPLE FALLBACK PUZZLES (Used in preview sandbox without puzzles.js)
        ========================================================================== */
     const FALLBACK_PUZZLES = [
       {
@@ -1675,8 +1672,8 @@
         .map(normalizePhotoItem)
         .filter((item) => !EXCLUDED_PHOTOS.has(item.photoUrl));
 
-      const bonusPool = seededShuffle(normalized.filter((p) => p.hasBonus), 20261220);
-      const regularPool = seededShuffle(normalized.filter((p) => !p.hasBonus), 9021042);
+      const bonusPool = seededShuffle(normalized.filter((p) => p.hasBonus), 20261225);
+      const regularPool = seededShuffle(normalized.filter((p) => !p.hasBonus), 9021225);
 
       const days = [];
       const numBalancedDays = Math.min(bonusPool.length, Math.floor(regularPool.length / 2));
@@ -1696,7 +1693,7 @@
         }
       } else {
         // Fallback so older puzzles.js files never produce 0 days / blank images
-        const allShuffled = seededShuffle(normalized, 20261220);
+        const allShuffled = seededShuffle(normalized, 20261225);
         for (let i = 0; i + 2 < allShuffled.length; i += 3) {
           days.push({
             dayNumber: days.length + 1,
@@ -1711,10 +1708,8 @@
     let DAILY_PUZZLES = [];
 
     function rebuildScheduleAndStart() {
-      const rawSource = (typeof PUZZLES !== "undefined" && Array.isArray(PUZZLES) && PUZZLES.length > 0)
-        ? PUZZLES
-        : FALLBACK_PUZZLES;
-      DAILY_PUZZLES = buildDailySchedule(rawSource);
+      // Preview sandbox initializes directly from FALLBACK_PUZZLES (no external puzzles.js request)
+      DAILY_PUZZLES = buildDailySchedule(FALLBACK_PUZZLES);
 
       const todayKey = getRelativeDateKey(0);
       const todayDay =
@@ -1731,7 +1726,7 @@
        ========================================================================== */
     const PASSCODE = "30000";
     const STORAGE_UNLOCK_KEY = "kandi_unlocked_v1";
-    const STORAGE_PROGRESS_KEY = "kandi_progress_v2";
+    const STORAGE_PROGRESS_KEY = "kandi_progress_v3";
 
     let currentDay = null;
     let currentPhotoIdx = 0; // 0, 1, or 2
