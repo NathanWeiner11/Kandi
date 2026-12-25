@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1511,6 +1512,9 @@
   <!-- Toast Message -->
   <div class="toast" id="toast">Copied to clipboard!</div>
 
+  <!-- External puzzles.js (falls back to puzzles_2.js if not renamed yet) -->
+  <script src="puzzles.js" onerror="var s=document.createElement('script');s.src='puzzles_2.js';s.onload=function(){if(typeof window.__kandiRebuild==='function')window.__kandiRebuild();};document.head.appendChild(s);"></script>
+
   <!-- Leaflet 1.9.4 JS (with automatic CDN fallback) -->
   <script>
     function loadLeafletFallback() {
@@ -1548,7 +1552,7 @@
     }
 
     /* ==========================================================================
-       💕 SAMPLE FALLBACK PUZZLES (Used in preview sandbox without puzzles.js)
+       💕 SAMPLE FALLBACK PUZZLES (Used only when puzzles.js isn't loaded)
        ========================================================================== */
     const FALLBACK_PUZZLES = [
       {
@@ -1693,7 +1697,7 @@
         }
       } else {
         // Fallback so older puzzles.js files never produce 0 days / blank images
-        const allShuffled = seededShuffle(normalized, 20261225);
+        const allShuffled = seededShuffle(normalized, 20254);
         for (let i = 0; i + 2 < allShuffled.length; i += 3) {
           days.push({
             dayNumber: days.length + 1,
@@ -1708,8 +1712,10 @@
     let DAILY_PUZZLES = [];
 
     function rebuildScheduleAndStart() {
-      // Preview sandbox initializes directly from FALLBACK_PUZZLES (no external puzzles.js request)
-      DAILY_PUZZLES = buildDailySchedule(FALLBACK_PUZZLES);
+      const rawSource = (typeof PUZZLES !== "undefined" && Array.isArray(PUZZLES) && PUZZLES.length > 0)
+        ? PUZZLES
+        : FALLBACK_PUZZLES;
+      DAILY_PUZZLES = buildDailySchedule(rawSource);
 
       const todayKey = getRelativeDateKey(0);
       const todayDay =
@@ -1726,7 +1732,7 @@
        ========================================================================== */
     const PASSCODE = "30000";
     const STORAGE_UNLOCK_KEY = "kandi_unlocked_v1";
-    const STORAGE_PROGRESS_KEY = "kandi_progress_v3";
+    const STORAGE_PROGRESS_KEY = "kandi_progress_v4";
 
     let currentDay = null;
     let currentPhotoIdx = 0; // 0, 1, or 2
